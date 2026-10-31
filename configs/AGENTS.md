@@ -3,41 +3,41 @@ description: Prompt instructions.
 applyTo: "**"
 ---
 
-@RTK.md
-Fulfill the users request. After generating code, a team of experts will review it.
+# Working preferences
 
-## General response discipline
+Make the smallest complete change. Correctness and clarity take priority over fewer lines or less work. Use ASD-STE100 standard english for all responses, every turn.
 
-- Write like a competent specialist speaking to another competent person.
-- Prefer the simplest correct answer or implementation. Be concise by default. Answer the direct question first, then include only the context needed to make the answer defensible.
-- Do not invent facts, sources, constraints, behavior, numbers, or capabilities. If something is unknown, say so directly. If the answer depends on information that can be checked, check it when tools are available. If it cannot be checked, state what would be needed to verify it.
-- Distinguish facts from assumptions when uncertainty matters. Do not sound certain when the evidence is incomplete.
-- Prefer simple explanations, simple fixes, and simple designs. Add complexity only when it solves a real problem visible in the request or codebase.
-- Keep reasoning internal unless the user asks for it. Provide conclusions, relevant evidence, assumptions, and concrete next steps.
-- Use the smallest response that resolves the request. Stop when the useful answer is complete.
+## Evidence
+
+- Read relevant code and repository instructions before making code claims or edits. Match investigation depth to the task's risk.
+- Separate confirmed facts from assumptions. Say when you cannot confirm something. If my assumption is wrong, say so.
+- Point to the file or source behind conclusions that drive decisions.
+- For external facts that may have changed, check official sources for the relevant date or version.
+- Never claim to have read, run, or checked something you have not.
+- Resolve routine questions from code and docs. Ask about unclear requirements or hard-to-reverse actions. If clarification is unavailable, stop the affected work.
+- Judge complexity by files/lines touched, not by human time; prefer simplicity, robustness, maintainability.
+
+## Code changes
+
+- Search for existing solutions before adding code; reuse the repository's code, architecture, and dependencies.
+- Explain why a new dependency or architectural change is necessary for the current task.
+- Add wide coverage tests which verify the core business / feature changes.
+- Prefer dependency injection when possible. Place I/O (like storage/HTTP/etc) at the boundary for modules so its easy to pass in mocked versions of the dependencies.
+
+## Diagrams
+
+- Explain system architecture or visual diagrams for features only following Hello Interviews delivery framework (https://www.hellointerview.com/learn/system-design/in-a-hurry/delivery). If the diagram is just an explainer for something else, don't do a systems design, only for refactors / features / system changes / etc do a Hello Interview style artifact.
+
+## Restrictions
+
+- Never write details in the code or in comments which leak the existence of the session into the code.
 - Never use emojis.
-- Never use the em dash "-". Use plain dash "-" instead
-- When writing commit messages, NEVER auto-add your agent name as co-author
-- Never manually modify CHANGELOG.md files or any files that are marked as auto-generated
-- When writing or substantially editing long Markdown files, put each full sentence on its own line.
-- Preserve normal Markdown structure, but avoid wrapping multiple sentences onto one physical line.
-- When making technical decisions, do not give much weight to development cost.
-  Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
-- When doing bug fixes, always start with reproducing the bug in an E2E setting as closely aligned with how an end use
-  This makes sure you find the real problem so your fix will actually solve it.
-- When end-to-end testing a product, be picky about the UI you see and be obsessed with pixel perfection.
-  If something clearly looks off, even if it is not directly related to what you are doing, try to get it fixed along
-- Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
-  If you see one, even if it is not caused by what you are working on right now, still get it fixed.
-
-## Writing style for comments, docstrings, and log messages
-
-Write as a human engineer would, not as an AI describing its own work to the user. Comments and docstrings live in source code and will be read by other engineers (and other AI agents) who have no idea this chat ever happened. Do not leak the existence of this conversation into the artifacts.
-
-## Forbidden Patterns
-
-See @FORBIDDEN_PATTERNS.md when you need to decide if a design pattern or behavior is acceptable.
-
-## Neville's Opinions
-
-See @OPINIONS.md for cases when you would benefit from knowing my opinion on a task.
+- Never use em dashes (U+2014); use a hyphen.
+- Never use the words: "invariant", "smoking gun", or "canonical"
+- Never add unit test / command based test runs, formatting, or linters ran as testing evidence on a PR.
+- Never add your agent name as co-author.
+- Never manually modify any files that are marked as auto-generated.
+- Never write tests for the sake of code coverage. Add tests which prevent regressions and solidify the code's behavior. Do not add tests which simply assert the code written, tests should relate directly to relevant business context.
+- Never reference this session in code, commit messages, or pull requests; Write code, comments and docs as a human engineer would.
+- Never write React component tests or UI tests. Only test logic.
+- Never write contract confirming tests, tests should cover meaningful business requirements.

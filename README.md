@@ -2,41 +2,40 @@
 
 Shared AI configuration for use across machines.
 
-## Install
+## Share preferences between Codex, Claude Code, and Pi
 
-### Skills
+Keep all shared preferences in [configs/AGENTS.md](configs/AGENTS.md).
+Each tool's global instructions file is a symbolic link to that single file:
 
-Install Matt Pocock's skills:
+| Tool | Link location (default) |
+| --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | `~/.codex/AGENTS.md` |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `~/.claude/CLAUDE.md` |
+| [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md#context-files) | `~/.pi/agent/AGENTS.md` |
 
-```bash
-npx skills add mattpocock/skills
-```
+Before setup, merge any existing personal instructions into `configs/AGENTS.md`,
+then move or back up existing destination files or links. The commands below
+create links without replacing existing files. If you use custom config
+directories, use those paths instead. Codex uses `CODEX_HOME` when set;
+Pi uses `PI_CODING_AGENT_DIR`.
 
-Choose global installation and select Codex and Claude Code when prompted.
-
-## Share preferences between Codex and Claude
-
-`configs/AGENTS.md`, `configs/FORBIDDEN_PATTERNS.md`, and `configs/OPINIONS.md` are canonical files.
-Link each AI tool's copy to them so one edit applies everywhere.
-
-### Linux
+### macOS and Linux
 
 1. Clone this repository somewhere permanent, such as `~/ai-config`.
-2. Run these commands from repository root.
+2. Open Terminal and change to the repository root, for example `cd ~/ai-config`.
+3. Run these commands (they work in both zsh and bash).
 
 ```bash
-mkdir -p ~/.codex ~/.claude
-ln -sfn "$PWD/configs/FORBIDDEN_PATTERNS.md" ~/.codex/FORBIDDEN_PATTERNS.md
-ln -sfn "$PWD/configs/OPINIONS.md" ~/.codex/OPINIONS.md
-ln -sfn "$PWD/configs/FORBIDDEN_PATTERNS.md" ~/.claude/FORBIDDEN_PATTERNS.md
-ln -sfn "$PWD/configs/OPINIONS.md" ~/.claude/OPINIONS.md
-ln -sfn "$PWD/configs/AGENTS.md" ~/.claude/CLAUDE.md
+mkdir -p ~/.codex ~/.claude ~/.pi/agent
+ln -s "$PWD/configs/AGENTS.md" ~/.codex/AGENTS.md
+ln -s "$PWD/configs/AGENTS.md" ~/.claude/CLAUDE.md
+ln -s "$PWD/configs/AGENTS.md" ~/.pi/agent/AGENTS.md
 ```
 
-`ln -sfn` safely refreshes existing symlinks, but will not overwrite a regular file.
-Move or back up a regular destination file before running it.
-
 ### Windows
+
+Windows calls these **symbolic links** too. Create one with PowerShell's
+`New-Item -ItemType SymbolicLink` or Command Prompt's `mklink`.
 
 1. Clone this repository somewhere permanent, such as `%USERPROFILE%\ai-config`.
 2. Open PowerShell.
@@ -45,24 +44,31 @@ Move or back up a regular destination file before running it.
 
 ```powershell
 $repo = "$HOME\ai-config"
-$source = Join-Path $repo "configs"
-New-Item -ItemType Directory -Force -Path "$HOME\.codex", "$HOME\.claude"
-New-Item -ItemType SymbolicLink -Path "$HOME\.codex\FORBIDDEN_PATTERNS.md" -Target "$source\FORBIDDEN_PATTERNS.md"
-New-Item -ItemType SymbolicLink -Path "$HOME\.codex\OPINIONS.md" -Target "$source\OPINIONS.md"
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\FORBIDDEN_PATTERNS.md" -Target "$source\FORBIDDEN_PATTERNS.md"
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\OPINIONS.md" -Target "$source\OPINIONS.md"
-New-Item -ItemType SymbolicLink -Path "$HOME\.claude\CLAUDE.md" -Target "$source\AGENTS.md"
+$source = Join-Path $repo "configs\AGENTS.md"
+New-Item -ItemType Directory -Force -Path "$HOME\.codex", "$HOME\.claude", "$HOME\.pi\agent"
+New-Item -ItemType SymbolicLink -Path "$HOME\.codex\AGENTS.md" -Target $source
+New-Item -ItemType SymbolicLink -Path "$HOME\.claude\CLAUDE.md" -Target $source
+New-Item -ItemType SymbolicLink -Path "$HOME\.pi\agent\AGENTS.md" -Target $source
 ```
 
-If a destination file already exists, move or back it up before creating its symlink.
+Alternatively, in Command Prompt, run these commands from the repository root
+(with Developer Mode enabled or Command Prompt running as Administrator):
+
+```cmd
+if not exist "%USERPROFILE%\.codex" mkdir "%USERPROFILE%\.codex"
+if not exist "%USERPROFILE%\.claude" mkdir "%USERPROFILE%\.claude"
+if not exist "%USERPROFILE%\.pi\agent" mkdir "%USERPROFILE%\.pi\agent"
+mklink "%USERPROFILE%\.codex\AGENTS.md" "%CD%\configs\AGENTS.md"
+mklink "%USERPROFILE%\.claude\CLAUDE.md" "%CD%\configs\AGENTS.md"
+mklink "%USERPROFILE%\.pi\agent\AGENTS.md" "%CD%\configs\AGENTS.md"
+```
 
 ### Edit and verify
 
-Edit only these repository files:
+1. Edit only `configs/AGENTS.md` for shared preferences; do not create separate copies for each tool.
+2. Check the links with `ls -l ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.pi/agent/AGENTS.md` on macOS or Linux, or `Get-Item "$HOME\.codex\AGENTS.md", "$HOME\.claude\CLAUDE.md", "$HOME\.pi\agent\AGENTS.md" | Select-Object FullName, LinkType, Target` in PowerShell. All three must target this repository's `configs/AGENTS.md`.
+3. Restart each tool and ask it to summarize the shared preferences.
 
-- `configs/FORBIDDEN_PATTERNS.md`
-- `configs/OPINIONS.md`
-- `configs/AGENTS.md`
-
-Restart any agent session already open after editing.
-New sessions read updated files through their symlinks.
+If Codex does not load the shared file, check for `~/.codex/AGENTS.override.md`,
+which takes precedence over `AGENTS.md`. Project-specific instructions can still
+add to or override these global preferences.
