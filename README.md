@@ -38,9 +38,10 @@ Windows calls these **symbolic links** too. Create one with PowerShell's
 `New-Item -ItemType SymbolicLink` or Command Prompt's `mklink`.
 
 1. Clone this repository somewhere permanent, such as `%USERPROFILE%\ai-config`.
-2. Open PowerShell.
-3. Enable Windows Developer Mode or open PowerShell as Administrator so Windows permits symlinks.
-4. Set `$repo` to this repository's full path, then run these commands.
+2. Open PowerShell as Administrator. Windows PowerShell 5.1 needs Administrator
+   to create symlinks, even with Developer Mode enabled. To avoid Administrator,
+   use the Command Prompt commands below instead.
+3. Set `$repo` to this repository's full path, then run these commands.
 
 ```powershell
 $repo = "$HOME\ai-config"
@@ -51,8 +52,9 @@ New-Item -ItemType SymbolicLink -Path "$HOME\.claude\CLAUDE.md" -Target $source
 New-Item -ItemType SymbolicLink -Path "$HOME\.pi\agent\AGENTS.md" -Target $source
 ```
 
-Alternatively, in Command Prompt, run these commands from the repository root
-(with Developer Mode enabled or Command Prompt running as Administrator):
+Alternatively, in Command Prompt, run these commands from the repository root.
+`mklink` works without Administrator when Windows Developer Mode is enabled;
+otherwise, run Command Prompt as Administrator.
 
 ```cmd
 if not exist "%USERPROFILE%\.codex" mkdir "%USERPROFILE%\.codex"
