@@ -14,7 +14,7 @@
 
 ## Coding Guidance
 
-- Write could that a junior engineer could easily understand, do not try to be clever.
+- Write code that a junior engineer could easily understand, do not try to be clever.
 - Search for existing solutions before adding code; reuse the repository's code, architecture, and dependencies. Before you write a workaround, check whether the framework already has the feature (for example router links, preloading, base-path handling, server rendering).
 - Never switch off a feature, check, or render mode to get unblocked without telling me. State it in the PR and in your final report.
 - For each change in behavior, add a test that fails if someone reverts the change.
