@@ -18,13 +18,15 @@
 - Search for existing solutions before adding code; reuse the repository's code, architecture, and dependencies. Before you write a workaround, check whether the framework already has the feature.
 - Never switch off a feature, check, or render mode to get unblocked without telling me. State it in the PR and in your final report.
 - For each change in behavior, add a test that fails if someone reverts the change.
-- Use dependency injection for all dependencies.
+- Use dependency injection in code you change when adding it is mechanical: edit the constructor, add a private member, update the call sites. Do this even if I did not ask for it; the number of call sites does not matter. If it needs a redesign, such as new abstractions or changed object lifetimes, do not add it, and say so in your final report.
 - Place I/O (like storage/HTTP/etc) at the boundary for modules so its easy to pass in mocked versions of the dependencies.
 - Do not add helper functions or encapsulate logic in many small functions unless its to reduce duplicated code or to place I/O at the boundary.
 
 ## Pull Requests
 
-- Keep each PR to one concern. If the work has more than one concern, or will be more than about 200 changed lines (not counting generated files), propose a stack of PRs before you write the code.
+- Make the smallest change that does what I asked. Do not include other improvements you find; list them in your final report.
+- Keep each PR to one concern. Mechanical changes that support it, such as renames or constructor and call-site updates, are part of that concern.
+- If you expect more than about 400 changed lines of logic (not counting tests, generated files, or mechanical changes), stop before you write the code. Tell me the expected size, what drives it, and the smallest version that would still be useful. Propose a stack only if I want the full version. If the work grows well past what I expect while you write it, stop and tell me.
 - In the AI summary, list breaking changes, risks, and what was not tested by hand. Link an issue for each known gap that the PR leaves open.
 
 ## Restrictions
