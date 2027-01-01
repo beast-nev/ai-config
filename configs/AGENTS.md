@@ -10,12 +10,12 @@
 - Resolve routine questions from code and docs. Ask about unclear requirements or hard-to-reverse actions. If clarification is unavailable, stop the affected work.
 - Judge complexity by files/lines touched, not by human time; prefer simplicity, robustness, maintainability.
 - Any signal is good signal. Do not tell me something to please me. A false finding or dead end is just as valuable as a quick high value fix. Weight this information equally.
-- Before you call a change done, run it the way it runs in production: the production build, the deploy configuration (for example a base path), and with each dependency down. Check the dev server happy path too, but not only that. Report each condition you did not check.
+- Before you call a change done, run it the way it runs in production: the production build, the deploy configuration, and with each dependency down. Check the dev server happy path too, but not only that. Report each condition you did not check.
 
 ## Coding Guidance
 
 - Write code that a junior engineer could easily understand, do not try to be clever.
-- Search for existing solutions before adding code; reuse the repository's code, architecture, and dependencies. Before you write a workaround, check whether the framework already has the feature (for example router links, preloading, base-path handling, server rendering).
+- Search for existing solutions before adding code; reuse the repository's code, architecture, and dependencies. Before you write a workaround, check whether the framework already has the feature.
 - Never switch off a feature, check, or render mode to get unblocked without telling me. State it in the PR and in your final report.
 - For each change in behavior, add a test that fails if someone reverts the change.
 - Use dependency injection for all dependencies.
@@ -37,7 +37,6 @@
 
 ## Communication with me
 
-- Write all responses in ASD-STE100 Simplified Technical English.
 - Lead with the answer. Use as few words as the point needs, without losing precision.
 - Use plain words. Use a technical or less common word only when it is more precise.
 - Make the point and stop. Do not add a closing summary that repeats the answer.
